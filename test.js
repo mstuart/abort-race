@@ -1,3 +1,4 @@
+import { getEventListeners } from "node:events";
 import test from "ava";
 import abortRace from "./index.js";
 
@@ -63,6 +64,20 @@ test("parent cancellation during task startup rejects the race", async (t) => {
     { signal: parent.signal }
   );
   t.is(await t.throwsAsync(result), reason);
+});
+
+test("removes the parent abort listener after winning or failing", async (t) => {
+  const parent = new AbortController();
+  const initial = getEventListeners(parent.signal, "abort").length;
+  const options = { signal: parent.signal };
+  t.is(await abortRace([async () => "success"], options), "success");
+  t.is(getEventListeners(parent.signal, "abort").length, initial);
+  const reason = new Error("task error");
+  t.is(
+    await t.throwsAsync(abortRace([() => Promise.reject(reason)], options)),
+    reason
+  );
+  t.is(getEventListeners(parent.signal, "abort").length, initial);
 });
 
 const delay = (ms, value, signal) =>

@@ -67,6 +67,8 @@ An external `AbortSignal` for cancelling all tasks. When this signal aborts, all
 
 Parent cancellation also rejects the returned promise, even if a task ignores its signal. Tasks must still cooperate with their signals to stop their underlying work.
 
+The race removes its parent abort listener when it settles, including after failure, so a parent signal can be reused across multiple races.
+
 ## Related
 
 - [p-race](https://github.com/sindresorhus/p-race) - Race promises
