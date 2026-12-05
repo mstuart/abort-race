@@ -1,19 +1,51 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="abort-race — Race multiple async operations with automatic AbortSignal cleanup for losers" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="abort-race — Race multiple async operations with automatic AbortSignal cleanup for losers"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Race multiple async operations with automatic AbortSignal cleanup for losers</strong></p>
+<p align="center">
+  <strong
+    >Race multiple async operations with automatic AbortSignal cleanup for
+    losers</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/abort-race/actions/workflows/main.yml"><img src="https://github.com/mstuart/abort-race/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/abort-race"><img src="https://img.shields.io/npm/v/abort-race?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/abort-race"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/abort-race"><img src="https://socket.dev/api/badge/npm/package/abort-race" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
+  <a href="https://github.com/mstuart/abort-race/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/abort-race/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/abort-race"
+    ><img src="https://img.shields.io/npm/v/abort-race?label=npm" alt="npm"></a
+  >
+  <a href="https://deepwiki.com/mstuart/abort-race"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/abort-race"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/abort-race"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,17 +55,17 @@ npm install abort-race
 ## Usage
 
 ```js
-import abortRace from 'abort-race';
+import abortRace from "abort-race";
 
 const result = await abortRace([
-	async signal => {
-		const response = await fetch('https://api1.example.com', {signal});
-		return response.json();
-	},
-	async signal => {
-		const response = await fetch('https://api2.example.com', {signal});
-		return response.json();
-	},
+  async (signal) => {
+    const response = await fetch("https://api1.example.com", { signal });
+    return response.json();
+  },
+  async (signal) => {
+    const response = await fetch("https://api2.example.com", { signal });
+    return response.json();
+  },
 ]);
 
 console.log(result);
