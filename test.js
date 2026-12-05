@@ -115,6 +115,12 @@ test("returns the result of the only task", async (t) => {
   t.is(result, "only");
 });
 
+test("resolves a promise-like task result", async (t) => {
+  // biome-ignore lint/suspicious/noThenProperty: This fixture intentionally implements the PromiseLike contract.
+  const thenable = { then: (resolve) => resolve(42) };
+  t.is(await abortRace([() => thenable]), 42);
+});
+
 test("winner is determined by fastest resolution", async (t) => {
   const result = await abortRace([
     async () => delay(200, "first"),

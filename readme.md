@@ -51,9 +51,9 @@ Returns a `Promise` that resolves with the winning task's result.
 
 #### tasks
 
-Type: `Array<(signal: AbortSignal) => Promise<T>>`
+Type: `ReadonlyArray<(signal: AbortSignal) => PromiseLike<T>>`
 
-An array of functions that each receive an `AbortSignal` and return a `Promise`.
+An array of functions that each receive an `AbortSignal` and return a promise or a compatible thenable.
 
 #### options
 

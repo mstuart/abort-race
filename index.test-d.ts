@@ -31,3 +31,9 @@ expectError(abortRace([(_signal: AbortSignal) => "sync"]));
 expectType<Promise<string | number>>(
   abortRace([async () => 42, async () => "ready"])
 );
+
+declare const thenable: PromiseLike<number>;
+expectType<Promise<number>>(abortRace([() => thenable]));
+expectType<Promise<string | number>>(
+  abortRace([() => thenable, async () => "ready"])
+);
