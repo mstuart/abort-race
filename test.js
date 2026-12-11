@@ -346,6 +346,13 @@ test("starts the validated tasks even if one mutates the input array", async (t)
   }
 });
 
+test("runs the indexed tasks of an array with a custom iterator", async (t) => {
+  const tasks = [async () => "indexed task"];
+  tasks[Symbol.iterator] = () => [][Symbol.iterator]();
+
+  t.is(await abortRace(tasks), "indexed task");
+});
+
 test("resolved values are preserved", async (t) => {
   const complexValue = { a: 1, b: [2, 3], c: { d: 4 } };
   const result = await abortRace([async () => complexValue]);

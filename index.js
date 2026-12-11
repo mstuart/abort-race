@@ -18,7 +18,10 @@ export default async function abortRace(tasks, options = {}) {
     throw new TypeError("Expected at least one task");
   }
 
-  const raceTasks = [...tasks];
+  const raceTasks = Array.from(
+    { length: tasks.length },
+    (_, index) => tasks[index]
+  );
   for (const task of raceTasks) {
     if (typeof task !== "function") {
       throw new TypeError("Expected every task to be a function");
