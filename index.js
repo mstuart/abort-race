@@ -18,7 +18,11 @@ export default async function abortRace(tasks, options = {}) {
     throw new TypeError("Expected at least one task");
   }
 
-  for (const task of tasks) {
+  const raceTasks = Array.from(
+    { length: tasks.length },
+    (_, index) => tasks[index]
+  );
+  for (const task of raceTasks) {
     if (typeof task !== "function") {
       throw new TypeError("Expected every task to be a function");
     }
@@ -28,7 +32,7 @@ export default async function abortRace(tasks, options = {}) {
     throw parentSignal.reason;
   }
 
-  const controllers = tasks.map(() => new AbortController());
+  const controllers = raceTasks.map(() => new AbortController());
   let winnerIndex = -1;
 
   const abortLosers = (index) => {
@@ -63,7 +67,7 @@ export default async function abortRace(tasks, options = {}) {
   }
 
   try {
-    const promises = tasks.map(async (task, index) => {
+    const promises = raceTasks.map(async (task, index) => {
       const linkedSignal = parentSignal
         ? AbortSignal.any([controllers[index].signal, parentSignal])
         : controllers[index].signal;

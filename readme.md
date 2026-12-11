@@ -86,6 +86,7 @@ Returns a `Promise` that resolves with the winning task's result.
 Type: `ReadonlyArray<(signal: AbortSignal) => PromiseLike<T>>`
 
 An array of functions that each receive an `AbortSignal` and return a promise or a compatible thenable.
+The race copies and validates the task list before starting any task.
 
 #### options
 
