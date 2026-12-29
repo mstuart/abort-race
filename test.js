@@ -228,6 +228,28 @@ test("error in one task aborts all others", async (t) => {
   t.true(otherSignal.aborted);
 });
 
+test("a winning rejection supplies the abort reason to every task", async (t) => {
+  const reason = new Error("Task failed during startup");
+  const signals = [];
+
+  const result = abortRace([
+    (signal) => {
+      signals.push(signal);
+      throw reason;
+    },
+    (signal) => {
+      signals.push(signal);
+      return Promise.resolve("success");
+    },
+  ]);
+
+  t.is(await t.throwsAsync(result), reason);
+  t.is(signals.length, 2);
+  for (const signal of signals) {
+    t.is(signal.reason, reason);
+  }
+});
+
 test("first error wins", async (t) => {
   await t.throwsAsync(
     abortRace([
