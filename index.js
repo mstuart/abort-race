@@ -33,15 +33,8 @@ export default async function abortRace(tasks, options = {}) {
   }
 
   const controllers = raceTasks.map(() => new AbortController());
-  let winnerIndex = -1;
 
   const abortLosers = (index) => {
-    if (winnerIndex !== -1) {
-      return;
-    }
-
-    winnerIndex = index;
-
     for (const [i, controller] of controllers.entries()) {
       if (i !== index) {
         controller.abort(new Error("Race lost"));
@@ -72,14 +65,14 @@ export default async function abortRace(tasks, options = {}) {
         ? AbortSignal.any([controllers[index].signal, parentSignal])
         : controllers[index].signal;
 
-      const result = await task(linkedSignal);
-      abortLosers(index);
-      return result;
+      return { index, result: await task(linkedSignal) };
     });
 
-    return await Promise.race(
+    const winner = await Promise.race(
       parentAbort ? [parentAbort.promise, ...promises] : promises
     );
+    abortLosers(winner.index);
+    return winner.result;
   } catch (error) {
     abortAll(error);
     throw error;
