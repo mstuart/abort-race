@@ -52,6 +52,7 @@ test("parent cancellation during task startup rejects the race", async (t) => {
   t.timeout(500);
   const parent = new AbortController();
   const reason = new Error("Cancelled during startup");
+  let laterTaskStarted = false;
   const result = abortRace(
     [
       () => {
@@ -60,10 +61,15 @@ test("parent cancellation during task startup rejects the race", async (t) => {
           /* Deliberately never settles. */
         });
       },
+      () => {
+        laterTaskStarted = true;
+        return Promise.resolve();
+      },
     ],
     { signal: parent.signal }
   );
   t.is(await t.throwsAsync(result), reason);
+  t.false(laterTaskStarted);
 });
 
 test("removes the parent abort listener after winning or failing", async (t) => {
